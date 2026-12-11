@@ -1,16 +1,16 @@
 cask "dino" do
-  version "0.67"
-  sha256 "de54e53ddb226643f67b18cc66cb1b26e7621992ac721d5c4c19fefe1b328782"
+  version "0.68"
+  sha256 "29b1da03fdf03840485ddfff229c085b7d2b1937127135bc2017952c293792af"
 
   url "https://github.com/tarunbtw/dino/releases/download/v#{version}/Dino-#{version}.zip"
   name "Dino"
-  desc "Ultra-lightweight native macOS WebKit browser engine and agent runtime"
+  desc "Ultra-lightweight WebKit browser engine and agent runtime"
   homepage "https://github.com/tarunbtw/dino"
 
-  depends_on macos: :ventura
+  depends_on macos: :sequoia
 
   app "Dino.app"
-  binary "#{appdir}/Dino.app/Contents/MacOS/dino", target: "dino"
+  binary "#{appdir}/Dino.app/Contents/MacOS/Dino", target: "dino"
 
   postflight_steps do
     on_macos do
@@ -20,10 +20,13 @@ cask "dino" do
 
   zap trash: [
     "~/.dino",
+    "~/Library/Application Support/dino",
     "~/Library/Application Support/Dino",
     "~/Library/Caches/tarun.dino",
+    "~/Library/HTTPStorages/tarun.dino",
     "~/Library/Preferences/tarun.dino.plist",
-    "~/Library/Saved Application State/tarun.dino.savedState"
+    "~/Library/Saved Application State/tarun.dino.savedState",
+    "~/Library/WebKit/tarun.dino",
   ]
 end
 
